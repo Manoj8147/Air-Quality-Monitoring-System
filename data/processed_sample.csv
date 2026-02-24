@@ -1,0 +1,51 @@
+state,city,station,date,time,PM2.5,PM10,NO2,NH3,SO2,CO,OZONE,AQI,Predominant_Parameter
+West_Bengal,Asanol,"Asansol Court Area, Asansol - WBPCB",06-01-2020,11:00:00,148,119,57,9,15,42,40,148,PM2.5
+West_Bengal,Haldia,"Haldia, Haldia - WBPCB",06-01-2020,11:00:00,203,159,58,8,22,41,12,203,PM2.5
+West_Bengal,Howrah,"Belur Math, Howrah - WBPCB",06-01-2020,11:00:00,222,176,74,9,22,39,36,222,PM2.5
+West_Bengal,Howrah,"Ghusuri, Howrah - WBPCB",06-01-2020,11:00:00,334,329,82,6,31,51,34,334,PM2.5
+West_Bengal,Howrah,"Padmapukur, Howrah - WBPCB",06-01-2020,11:00:00,224,126,70,5,8,36,29,224,PM2.5
+West_Bengal,Kolkata,"Ballygunge, Kolkata - WBPCB",06-01-2020,11:00:00,203,159,39,9,6,60,33,203,PM2.5
+West_Bengal,Kolkata,"Bidhannagar, Kolkata - WBPCB",06-01-2020,11:00:00,156,112,43,10,40,31,36,156,PM2.5
+West_Bengal,Kolkata,"Fort William, Kolkata - WBPCB",06-01-2020,11:00:00,245,177,71,4,10,49,36,245,PM2.5
+West_Bengal,Kolkata,"Jadavpur, Kolkata - WBPCB",06-01-2020,11:00:00,207,149,54,7,11,59,7,207,PM2.5
+West_Bengal,Kolkata,"Rabindra Bharati University, Kolkata - WBPCB",06-01-2020,11:00:00,240,208,78,13,16,37,37,240,PM2.5
+West_Bengal,Kolkata,"Rabindra Sarobar, Kolkata - WBPCB",06-01-2020,11:00:00,177,141,91,3,15,62,25,177,PM2.5
+West_Bengal,Kolkata,"Victoria, Kolkata - WBPCB",06-01-2020,11:00:00,230,162,42,8,9,119,36,230,PM2.5
+West_Bengal,Siliguri,"Ward-32 Bapupara, Siliguri - WBPCB",06-01-2020,11:00:00,233,198,61,8,6,74,23,233,PM2.5
+West_Bengal,Asanol,"Asansol Court Area, Asansol - WBPCB",07-01-2020,12:00:00,153,120,55,9,15,43,33,153,PM2.5
+West_Bengal,Haldia,"Haldia, Haldia - WBPCB",07-01-2020,12:00:00,203,159,58,8,22,41,10,203,PM2.5
+West_Bengal,Howrah,"Belur Math, Howrah - WBPCB",07-01-2020,12:00:00,217,175,75,9,22,41,31,217,PM2.5
+West_Bengal,Howrah,"Ghusuri, Howrah - WBPCB",07-01-2020,12:00:00,330,325,81,6,30,54,30,330,PM2.5
+West_Bengal,Howrah,"Padmapukur, Howrah - WBPCB",07-01-2020,12:00:00,225,129,72,5,8,41,21,225,PM2.5
+West_Bengal,Kolkata,"Ballygunge, Kolkata - WBPCB",07-01-2020,12:00:00,203,159,40,9,6,65,23,203,PM2.5
+West_Bengal,Kolkata,"Bidhannagar, Kolkata - WBPCB",07-01-2020,12:00:00,152,111,43,9,40,33,27,152,PM2.5
+West_Bengal,Kolkata,"Fort William, Kolkata - WBPCB",07-01-2020,12:00:00,244,175,72,4,10,51,27,244,PM2.5
+West_Bengal,Kolkata,"Jadavpur, Kolkata - WBPCB",07-01-2020,12:00:00,205,148,55,7,10,67,6,205,PM2.5
+West_Bengal,Kolkata,"Rabindra Bharati University, Kolkata - WBPCB",07-01-2020,12:00:00,239,201,79,13,16,38,32,239,PM2.5
+West_Bengal,Kolkata,"Rabindra Sarobar, Kolkata - WBPCB",07-01-2020,12:00:00,176,141,86,3,14,67,17,176,PM2.5
+West_Bengal,Kolkata,"Victoria, Kolkata - WBPCB",07-01-2020,12:00:00,229,161,45,8,9,113,25,229,PM2.5
+West_Bengal,Siliguri,"Ward-32 Bapupara, Siliguri - WBPCB",07-01-2020,12:00:00,240,203,62,8,6,74,19,240,PM2.5
+West_Bengal,Asanol,"Asansol Court Area, Asansol - WBPCB",07-01-2020,02:00:00,224,150,53,10,16,54,45,224,PM2.5
+West_Bengal,Howrah,"Belur Math, Howrah - WBPCB",07-01-2020,02:00:00,203,173,72,7,28,28,41,173,PM10
+West_Bengal,Howrah,"Ghusuri, Howrah - WBPCB",07-01-2020,02:00:00,310,324,67,7,34,45,38,324,PM10
+West_Bengal,Howrah,"Padmapukur, Howrah - WBPCB",07-01-2020,02:00:00,228,139,69,5,9,27,34,228,PM2.5
+West_Bengal,Kolkata,"Ballygunge, Kolkata - WBPCB",07-01-2020,02:00:00,203,144,41,8,9,40,46,203,PM2.5
+West_Bengal,Kolkata,"Bidhannagar, Kolkata - WBPCB",07-01-2020,02:00:00,138,118,40,7,42,28,37,138,PM2.5
+West_Bengal,Kolkata,"Fort William, Kolkata - WBPCB",07-01-2020,02:00:00,240,164,66,5,11,43,44,240,PM2.5
+West_Bengal,Kolkata,"Jadavpur, Kolkata - WBPCB",07-01-2020,02:00:00,162,141,58,7,10,39,7,162,PM2.5
+West_Bengal,Kolkata,"Rabindra Bharati University, Kolkata - WBPCB",07-01-2020,02:00:00,272,211,78,10,22,31,47,272,PM2.5
+West_Bengal,Kolkata,"Rabindra Sarobar, Kolkata - WBPCB",07-01-2020,02:00:00,159,135,43,4,16,33,38,159,PM2.5
+West_Bengal,Kolkata,"Victoria, Kolkata - WBPCB",07-01-2020,02:00:00,208,150,54,5,10,95,54,208,PM2.5
+West_Bengal,Siliguri,"Ward-32 Bapupara, Siliguri - WBPCB",07-01-2020,02:00:00,204,169,59,8,6,28,30,204,PM2.5
+West_Bengal,Asanol,"Asansol Court Area, Asansol - WBPCB",07-01-2020,03:00:00,230,152,53,10,15,55,53,230,PM2.5
+West_Bengal,Howrah,"Belur Math, Howrah - WBPCB",07-01-2020,03:00:00,203,176,73,7,28,27,49,176,PM10
+West_Bengal,Howrah,"Ghusuri, Howrah - WBPCB",07-01-2020,03:00:00,316,329,66,7,35,47,44,329,PM10
+West_Bengal,Howrah,"Padmapukur, Howrah - WBPCB",07-01-2020,03:00:00,234,141,70,5,10,28,42,234,PM2.5
+West_Bengal,Kolkata,"Ballygunge, Kolkata - WBPCB",07-01-2020,03:00:00,202,144,41,8,9,42,54,202,PM2.5
+West_Bengal,Kolkata,"Bidhannagar, Kolkata - WBPCB",07-01-2020,03:00:00,146,122,40,7,41,29,49,146,PM2.5
+West_Bengal,Kolkata,"Fort William, Kolkata - WBPCB",07-01-2020,03:00:00,247,167,67,5,12,43,55,247,PM2.5
+West_Bengal,Kolkata,"Jadavpur, Kolkata - WBPCB",07-01-2020,03:00:00,163,142,57,7,10,39,8,163,PM2.5
+West_Bengal,Kolkata,"Rabindra Bharati University, Kolkata - WBPCB",07-01-2020,03:00:00,279,215,78,11,23,31,53,279,PM2.5
+West_Bengal,Kolkata,"Rabindra Sarobar, Kolkata - WBPCB",07-01-2020,03:00:00,162,136,43,4,16,34,44,162,PM2.5
+West_Bengal,Kolkata,"Victoria, Kolkata - WBPCB",07-01-2020,03:00:00,213,152,55,5,11,95,64,213,PM2.5
+West_Bengal,Siliguri,"Ward-32 Bapupara, Siliguri - WBPCB",07-01-2020,03:00:00,199,166,60,7,6,29,36,199,PM2.5

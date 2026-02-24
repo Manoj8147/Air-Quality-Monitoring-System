@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Eco Monitor | Earth Health</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;500;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --leaf: #2ecc71; --deep-void: #020504; }
+        
+        body, html { 
+            margin: 0; padding: 0; font-family: 'Outfit', sans-serif;
+            background: var(--deep-void); color: #fff; height: 100vh; overflow: hidden;
+        }
+
+        /* WIND FLOW EFFECT */
+        .mist-bg {
+            position: fixed; inset: 0; z-index: -1;
+            background: radial-gradient(circle at center, #0a1c14 0%, #020504 100%);
+        }
+        .mist-line {
+            position: absolute; background: linear-gradient(90deg, transparent, rgba(46, 204, 113, 0.1), transparent);
+            height: 1px; width: 400px; animation: flow 12s infinite linear;
+        }
+        @keyframes flow {
+            from { transform: translateX(-500px); opacity: 0; }
+            50% { opacity: 0.8; }
+            to { transform: translateX(100vw); opacity: 0; }
+        }
+
+        /* OBSIDIAN CARD */
+        .nature-card {
+            width: 85%; max-width: 1000px; height: 65vh;
+            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(50px);
+            border: 1px solid rgba(255, 255, 255, 0.03); border-radius: 60px;
+            display: none; padding: 60px; box-shadow: 0 60px 120px rgba(0,0,0,1);
+        }
+        .active { display: flex; animation: smoothIn 1.5s ease; }
+        @keyframes smoothIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .left { flex: 1.2; display: flex; flex-direction: column; justify-content: center; }
+        .right { flex: 0.8; display: flex; align-items: center; justify-content: center; }
+
+        h1 { font-size: 85px; font-weight: 800; margin: 0; line-height: 0.85; letter-spacing: -3px; color: #fff; }
+        .eco-glow { text-shadow: 0 0 40px rgba(46, 204, 113, 0.3); }
+
+        /* DARKEST SELECTION FIELDS */
+        select {
+            width: 100%; padding: 22px; border-radius: 20px; 
+            border: 1px solid rgba(46, 204, 113, 0.1);
+            background: #030303; color: #fff; font-size: 18px; font-family: 'Outfit';
+            cursor: pointer; transition: 0.5s; appearance: none; margin-bottom: 12px;
+        }
+        select:hover { border-color: var(--leaf); background: #060706; }
+        
+        button {
+            width: 100%; padding: 22px; border-radius: 20px; border: none;
+            background: #fff; color: #000; font-weight: 800; font-size: 18px;
+            cursor: pointer; transition: 0.4s;
+        }
+        button:hover { background: var(--leaf); transform: translateY(-5px); box-shadow: 0 15px 40px rgba(46, 204, 113, 0.3); }
+
+        /* BREATHING ORB */
+        .result-orb {
+            width: 340px; height: 340px; border-radius: 50%;
+            border: 1px solid var(--eco-color); display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            animation: breathe 4s infinite ease-in-out;
+        }
+        @keyframes breathe {
+            0%, 100% { box-shadow: 0 0 20px var(--eco-color-alpha); transform: scale(1); }
+            50% { box-shadow: 0 0 60px var(--eco-color-alpha); transform: scale(1.02); }
+        }
+        .aqi-num { font-size: 130px; font-weight: 200; line-height: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="mist-bg" id="mist"></div>
+
+    <div style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+        <form method="POST" id="mainForm" style="width: 100%; display: flex; justify-content: center;">
+            <input type="hidden" name="step" id="stepInput" value="{{ step }}">
+            <input type="hidden" name="lat" id="latInput">
+            <input type="hidden" name="lng" id="lngInput">
+
+            <div class="nature-card {{ 'active' if step == 'welcome' else '' }}" id="page-welcome">
+                <div class="left">
+                    <p style="letter-spacing: 5px; color: var(--leaf); font-size: 12px; margin-bottom: 20px;">ATMOSPHERIC HARMONY</p>
+                    <h1 class="eco-glow">AI Air<br>Quality.</h1>
+                    <p style="opacity: 0.3; margin-top: 30px; max-width: 400px; font-size: 18px; line-height: 1.6;">Observe the rhythm of the environment through a natural lens.</p>
+                </div>
+                <div class="right">
+                    <button type="button" onclick="move('setup')">Begin Observation</button>
+                </div>
+            </div>
+
+            <div class="nature-card {{ 'active' if step == 'setup' else '' }}" id="page-setup">
+                <div class="left">
+                    <h2 style="font-size: 45px; margin-bottom: 30px; letter-spacing: -1px;">Select Territory</h2>
+                    <div style="width: 420px;">
+                        <select name="state" id="stateSelect" onchange="loadCities()">
+                            <option value="">Choose State</option>
+                            {% for state in locations.keys() %}
+                            <option value="{{ state }}">{{ state }}</option>
+                            {% endfor %}
+                        </select>
+                        <select name="city" id="citySelect">
+                            <option value="">Choose City</option>
+                        </select>
+                        <button type="submit" onclick="document.getElementById('stepInput').value='result'">Analyze Breath</button>
+                    </div>
+                </div>
+                <div class="right">
+                    <button type="button" onclick="getGPS()" style="background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.1); width: 220px; font-size: 14px;">📍 Local GPS Sync</button>
+                </div>
+            </div>
+
+            {% if result %}
+            <div class="nature-card active" style="border-color: {{ result.eco.color }}22;">
+                <div class="left">
+                    <h1 style="font-size: 65px; letter-spacing: -2px;">{{ result.city }}</h1>
+                    <p style="margin-top: 20px; font-size: 24px; color: {{ result.eco.color }};">{{ result.eco.msg }}</p>
+                    <div style="display: flex; gap: 50px; margin-top: 50px;">
+                        <div><p style="opacity:0.2; font-size: 11px;">THERMAL</p><span style="font-size: 35px; font-weight: 200;">{{ result.temp }}°C</span></div>
+                        <div><p style="opacity:0.2; font-size: 11px;">MOISTURE</p><span style="font-size: 35px; font-weight: 200;">{{ result.hum }}%</span></div>
+                    </div>
+                </div>
+                <div class="right">
+                    <div class="result-orb" style="--eco-color: {{ result.eco.color }}; --eco-color-alpha: {{ result.eco.color }}44; color: {{ result.eco.color }};">
+                        <span style="font-size: 12px; opacity: 0.4; letter-spacing: 4px;">AQI DATA</span>
+                        <div class="aqi-num">{{ result.aqi }}</div>
+                        <div style="font-weight: 800; letter-spacing: 2px; text-transform: uppercase;">{{ result.eco.status }}</div>
+                    </div>
+                </div>
+                <button type="button" onclick="window.location.href='/'" style="position: absolute; bottom: 40px; left: 60px; width: auto; background: transparent; color: #fff; font-size: 11px; opacity: 0.15; border: 0;">DISCONNECT SESSION</button>
+            </div>
+            {% endif %}
+        </form>
+    </div>
+
+    <script>
+        const cityMap = {{ locations | tojson | safe }};
+        const mist = document.getElementById('mist');
+
+        for(let i=0; i<18; i++) {
+            let line = document.createElement('div');
+            line.className = 'mist-line';
+            line.style.top = Math.random() * 100 + 'vh';
+            line.style.animationDelay = Math.random() * 10 + 's';
+            mist.appendChild(line);
+        }
+
+        function move(id) {
+            document.querySelectorAll('.nature-card').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + id).classList.add('active');
+            document.getElementById('stepInput').value = id;
+        }
+
+        function loadCities() {
+            const state = document.getElementById('stateSelect').value;
+            const cityDrop = document.getElementById('citySelect');
+            cityDrop.innerHTML = '<option value="">Choose City</option>';
+            if (state && cityMap[state]) {
+                cityMap[state].forEach(c => {
+                    let o = document.createElement('option');
+                    o.value = c; o.textContent = c;
+                    cityDrop.appendChild(o);
+                });
+            }
+        }
+
+        function getGPS() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((pos) => {
+                    document.getElementById('latInput').value = pos.coords.latitude;
+                    document.getElementById('lngInput').value = pos.coords.longitude;
+                    document.getElementById('stepInput').value = 'result';
+                    document.getElementById('mainForm').submit();
+                });
+            }
+        }
+    </script>
+</body>
+</html>
